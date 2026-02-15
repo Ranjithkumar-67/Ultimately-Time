@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Buddy Ultimate - The Most Advanced Interactive Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Fredoka:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #4CAF50;
+            --danger: #ff6b6b;
+            --warning: #ffd700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            max-width: 500px;
+            width: 100%;
+            animation: slideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .login-box h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: 2.8em;
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .login-box p {
+            color: #666;
+            margin-bottom: 35px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .color-picker {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Game Container */
+        .game-container {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .game-container.active {
+            display: block;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            position: relative;
+        }
+
+        .level-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background: #ffd700;
+            color: #333;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+
+        .user-info h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .xp-bar {
+            width: 150px;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 15px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logout-btn:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        /* Time and Weather */
+        .time-weather {
+            background: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .time-display {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .weather-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .weather-btn {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 20px;
+        }
+
+        .weather-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .weather-btn.active {
+            border-color: #667eea;
+            background: #f5f7ff;
+        }
+
+        /* Environment Selector */
+        .env-selector {
+            background: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .env-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .env-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .env-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            border: 3px solid #e0e0e0;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .env-btn:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .env-btn.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Game Scene */
+        .game-scene {
+            margin: 20px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .scene-canvas {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s;
+        }
+
+        /* Day/Night Backgrounds */
+        .scene-canvas.day.room {
+            background: linear-gradient(180deg, #f5e6d3 0%, #d4a574 100%);
+        }
+
+        .scene-canvas.day.outdoor {
+            background: linear-gradient(180deg, #87CEEB 0%, #98D8C8 100%);
+        }
+
+        .scene-canvas.day.beach {
+            background: linear-gradient(180deg, #87CEEB 0%, #F4A460 100%);
+        }
+
+        .scene-canvas.night.room {
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+        }
+
+        .scene-canvas.night.outdoor {
+            background: linear-gradient(180deg, #0c1445 0%, #1a1a3e 100%);
+        }
+
+        .scene-canvas.night.beach {
+            background: linear-gradient(180deg, #0c1445 0%, #2c3e50 100%);
+        }
+
+        /* Weather Effects */
+        .rain {
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, transparent, rgba(174, 194, 224, 0.6));
+            animation: rainfall 1s linear infinite;
+        }
+
+        @keyframes rainfall {
+            0% {
+                top: -50px;
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0.3;
+            }
+        }
+
+        .snow {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: snowfall 4s linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                top: -10px;
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        .lightning {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Sun and Moon */
+        .sun {
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.6);
+            transition: all 0.5s;
+        }
+
+        .moon {
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #f4f4f4 0%, #e0e0e0 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            transition: all 0.5s;
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #d0d0d0 0%, #c0c0c0 100%);
+            border-radius: 50%;
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.8;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 80px;
+            left: 10%;
+            animation: float-cloud 20s linear infinite;
+        }
+
+        .cloud2 {
+            width: 80px;
+            height: 35px;
+            top: 120px;
+            left: 60%;
+            animation: float-cloud 25s linear infinite;
+        }
+
+        @keyframes float-cloud {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(100vw);
+            }
+        }
+
+        /* Character with customization */
+        .character {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+        }
+
+        .character.fall-down {
+            animation: fall 0.6s ease-out forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateX(-50%) rotate(0deg);
+            }
+            100% {
+                transform: translateX(-50%) rotate(90deg) translateY(50px);
+                bottom: 20px;
+            }
+        }
+
+        .character.get-up {
+            animation: getUp 0.6s ease-out forwards;
+        }
+
+        @keyframes getUp {
+            0% {
+                transform: translateX(-50%) rotate(90deg) translateY(50px);
+                bottom: 20px;
+            }
+            100% {
+                transform: translateX(-50%) rotate(0deg) translateY(0);
+                bottom: 80px;
+            }
+        }
+
+        .character.dance {
+            animation: dance 1s ease-in-out infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% {
+                transform: translateX(-50%) rotate(-5deg);
+            }
+            50% {
+                transform: translateX(-50%) rotate(5deg);
+            }
+        }
+
+        .character.jump {
+            animation: jump 0.6s ease;
+        }
+
+        @keyframes jump {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-80px);
+            }
+        }
+
+        /* Accessories */
+        .hat {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            z-index: 10;
+        }
+
+        .glasses {
+            position: absolute;
+            top: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            z-index: 5;
+        }
+
+        /* Head */
+        .head {
+            width: 120px;
+            height: 140px;
+            border-radius: 60px 60px 50px 50px;
+            position: relative;
+            margin: 0 auto 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .head:hover {
+            filter: brightness(0.95);
+        }
+
+        /* Hair */
+        .hair {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 80px;
+            border-radius: 70px 70px 0 0;
+        }
+
+        /* Eyes */
+        .eyes {
+            display: flex;
+            justify-content: space-around;
+            padding: 0 25px;
+            margin-top: 60px;
+        }
+
+        .eye {
+            width: 28px;
+            height: 28px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .pupil {
+            width: 14px;
+            height: 14px;
+            background: #2c3e50;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s;
+        }
+
+        .eye.closed {
+            height: 4px;
+            background: #2c3e50;
+            border-radius: 3px;
+            margin-top: 12px;
+        }
+
+        .eye.closed .pupil {
+            display: none;
+        }
+
+        .eye.hearts::after {
+            content: '❤️';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+        }
+
+        /* Nose */
+        .nose {
+            width: 15px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 8px 8px;
+            margin: 12px auto;
+        }
+
+        /* Mouth with emotions */
+        .mouth {
+            width: 50px;
+            height: 25px;
+            border: 4px solid #d35400;
+            border-top: none;
+            border-radius: 0 0 50px 50px;
+            margin: 8px auto 0;
+            transition: all 0.3s;
+        }
+
+        .mouth.smile {
+            width: 60px;
+            height: 30px;
+        }
+
+        .mouth.sad {
+            border-bottom: none;
+            border-top: 4px solid #d35400;
+            border-radius: 50px 50px 0 0;
+            transform: translateY(-8px);
+        }
+
+        .mouth.laugh {
+            width: 70px;
+            height: 35px;
+            border-width: 5px;
+        }
+
+        /* Body */
+        .body {
+            width: 100px;
+            height: 150px;
+            border-radius: 50px 50px 20px 20px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .body:hover {
+            filter: brightness(1.05);
+        }
+
+        /* Arms */
+        .arms {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+        }
+
+        .arm {
+            width: 35px;
+            height: 110px;
+            border-radius: 20px;
+            position: absolute;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .arm-left {
+            left: -30px;
+            transform: rotate(-15deg);
+        }
+
+        .arm-right {
+            right: -30px;
+            transform: rotate(15deg);
+        }
+
+        /* Legs */
+        .legs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .leg {
+            width: 40px;
+            height: 120px;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            border-radius: 20px 20px 10px 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .foot {
+            width: 55px;
+            height: 25px;
+            background: #34495e;
+            border-radius: 30px;
+            margin: -5px -7px 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Pet Companion */
+        .pet {
+            position: absolute;
+            bottom: 100px;
+            left: 30%;
+            font-size: 60px;
+            animation: petBounce 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .pet:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes petBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Action Panels */
+        .action-panel {
+            background: white;
+            margin: 20px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .panel-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .action-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 20px 15px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .action-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .action-item.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .action-item.locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 16px;
+        }
+
+        .action-item .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .action-item .label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .action-item .cost {
+            font-size: 12px;
+            color: #ffd700;
+            margin-top: 5px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .close-btn {
+            background: #ff6b6b;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #ff5252;
+            transform: rotate(90deg);
+        }
+
+        /* Shop */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .shop-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .shop-item:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+
+        .shop-item .icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .shop-item .name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .shop-item .price {
+            font-size: 24px;
+            color: #ffd700;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .shop-item button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .shop-item button:hover {
+            transform: scale(1.05);
+        }
+
+        .shop-item.owned {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        }
+
+        /* Achievements */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 3px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .achievement-card.unlocked {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe9b3 100%);
+            border-color: #ffd700;
+        }
+
+        .achievement-card .icon {
+            font-size: 50px;
+            opacity: 0.3;
+        }
+
+        .achievement-card.unlocked .icon {
+            opacity: 1;
+            animation: wiggle 0.5s ease;
+        }
+
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-10deg);
+            }
+            75% {
+                transform: rotate(10deg);
+            }
+        }
+
+        .achievement-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .achievement-info p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Mini Games Enhanced */
+        .mini-game {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .game-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1976d2;
+            text-align: center;
+        }
+
+        .game-area {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .game-btn {
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Voice Indicator */
+        .voice-indicator {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .voice-wave {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: voicePulse 1s ease-in-out infinite;
+        }
+
+        @keyframes voicePulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 0.7;
+            }
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            top: 80px;
+            right: -400px;
+            background: white;
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: right 0.5s ease;
+            min-width: 300px;
+        }
+
+        .toast.show {
+            right: 20px;
+        }
+
+        .toast .icon {
+            font-size: 40px;
+        }
+
+        .toast .content h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .toast .content p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Message */
+        .message {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            font-size: 20px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 50;
+            pointer-events: none;
+            max-width: 80%;
+            text-align: center;
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+
+        /* Cleaning Game */
+        .clean-area {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .clean-part {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clean-part.dirty::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0, 0, 0, 0.3),
+                rgba(0, 0, 0, 0.3) 10px,
+                rgba(0, 0, 0, 0.2) 10px,
+                rgba(0, 0, 0, 0.2) 20px
+            );
+        }
+
+        .clean-part.clean {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            animation: sparkle 0.5s ease;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.5);
+            }
+        }
+
+        /* Progress bars */
+        .progress-container {
+            margin-top: 20px;
+        }
+
+        .progress-item {
+            margin-bottom: 15px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .scene-canvas {
+                height: 400px;
+            }
+
+            .character {
+                transform: translateX(-50%) scale(0.8);
+            }
+
+            .action-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+
+            .clean-area {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .shop-grid, .achievement-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: particleFloat 2s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) scale(0.5);
+            }
+        }
+
+        /* Hit effect */
+        .hit-effect {
+            position: absolute;
+            pointer-events: none;
+            animation: hitBurst 0.6s ease-out forwards;
+        }
+
+        @keyframes hitBurst {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-box">
+            <h1>🎮 Virtual Buddy Ultimate</h1>
+            <p>Create your ultimate interactive companion!</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">👤 Your Name</label>
+                    <input type="text" id="username" placeholder="Enter your name" required minlength="2" maxlength="20">
+                </div>
+                <div class="input-group">
+                    <label for="buddyName">🤖 Buddy's Name</label>
+                    <input type="text" id="buddyName" placeholder="Name your buddy" value="Buddy" required>
+                </div>
+                <div class="input-group">
+                    <label>🎨 Skin Color</label>
+                    <div class="color-picker" id="skinColorPicker">
+                        <div class="color-option selected" data-color="#ffdbac" style="background: #ffdbac;"></div>
+                        <div class="color-option" data-color="#f5c89b" style="background: #f5c89b;"></div>
+                        <div class="color-option" data-color="#d4a574" style="background: #d4a574;"></div>
+                        <div class="color-option" data-color="#8d5524" style="background: #8d5524;"></div>
+                        <div class="color-option" data-color="#4a2511" style="background: #4a2511;"></div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>👕 Shirt Color</label>
+                    <div class="color-picker" id="shirtColorPicker">
+                        <div class="color-option selected" data-color="#3498db" style="background: #3498db;"></div>
+                        <div class="color-option" data-color="#e74c3c" style="background: #e74c3c;"></div>
+                        <div class="color-option" data-color="#2ecc71" style="background: #2ecc71;"></div>
+                        <div class="color-option" data-color="#f39c12" style="background: #f39c12;"></div>
+                        <div class="color-option" data-color="#9b59b6" style="background: #9b59b6;"></div>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Start Ultimate Adventure</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div class="game-container" id="gameScreen">
+        <!-- Top Navigation -->
+        <div class="top-nav">
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">
+                    <div class="level-badge" id="levelBadge">1</div>
+                </div>
+                <div class="user-info">
+                    <h3 id="displayName"></h3>
+                    <p>Caring for <span id="buddyNameDisplay"></span></p>
+                    <div class="xp-bar">
+                        <div class="xp-fill" id="xpFill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-label">Coins</div>
+                    <div class="stat-value" id="coinsValue">💰 100</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Level</div>
+                    <div class="stat-value" id="levelValue">1</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Happiness</div>
+                    <div class="stat-value" id="happinessValue">❤️ 50</div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="openShop()">🛒 Shop</button>
+                <button class="nav-btn" onclick="openAchievements()">🏆 Awards</button>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Time and Weather Control -->
+        <div class="time-weather">
+            <div class="time-display" id="timeDisplay">🌅 Day Time</div>
+            <div class="weather-controls">
+                <button class="weather-btn active" onclick="changeWeather('clear')" title="Clear">☀️</button>
+                <button class="weather-btn" onclick="changeWeather('rain')" title="Rain">🌧️</button>
+                <button class="weather-btn" onclick="changeWeather('snow')" title="Snow">❄️</button>
+                <button class="weather-btn" onclick="changeWeather('storm')" title="Storm">⛈️</button>
+            </div>
+            <button class="nav-btn" onclick="toggleDayNight()">🌓 Toggle Day/Night</button>
+        </div>
+
+        <!-- Environment Selector -->
+        <div class="env-selector">
+            <div class="env-title">🌍 Choose Environment</div>
+            <div class="env-buttons">
+                <button class="env-btn active" onclick="changeEnvironment('room')">
+                    <span>🏠</span> Room
+                </button>
+                <button class="env-btn" onclick="changeEnvironment('outdoor')">
+                    <span>🌳</span> Park
+                </button>
+                <button class="env-btn" onclick="changeEnvironment('beach')">
+                    <span>🏖️</span> Beach
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Game Scene -->
+        <div class="game-scene">
+            <div class="scene-canvas day room" id="sceneCanvas">
+                <div class="voice-indicator" id="voiceIndicator" style="display: none;">
+                    <div class="voice-wave"></div>
+                    <span>Listening...</span>
+                </div>
+                <div class="message" id="message"></div>
+                <div class="lightning" id="lightning"></div>
+                
+                <!-- Sky elements -->
+                <div class="sun" id="sun"></div>
+                <div class="moon" id="moon" style="display: none;"></div>
+                <div id="weatherContainer"></div>
+                <div id="starsContainer"></div>
+
+                <!-- Character -->
+                <div class="character" id="character">
+                    <div class="accessories" id="accessories"></div>
+                    <div class="head" id="head">
+                        <div class="hair" id="hair"></div>
+                        <div class="eyes">
+                            <div class="eye left">
+                                <div class="pupil"></div>
+                            </div>
+                            <div class="eye right">
+                                <div class="pupil"></div>
+                            </div>
+                        </div>
+                        <div class="nose"></div>
+                        <div class="mouth" id="mouth"></div>
+                    </div>
+                    <div class="body" id="body">
+                        <div class="arms">
+                            <div class="arm arm-left" id="armLeft"></div>
+                            <div class="arm arm-right" id="armRight"></div>
+                        </div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg">
+                            <div class="foot"></div>
+                        </div>
+                        <div class="leg">
+                            <div class="foot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pet -->
+                <div class="pet" id="pet" style="display: none;" onclick="petInteract()"></div>
+            </div>
+        </div>
+
+        <!-- Actions Grid -->
+        <div class="action-panel">
+            <div class="panel-title">🎬 Quick Actions</div>
+            <div class="action-grid">
+                <div class="action-item" onclick="makeCharacterDance()">
+                    <span class="icon">💃</span>
+                    <div class="label">Dance</div>
+                </div>
+                <div class="action-item" onclick="makeCharacterJump()">
+                    <span class="icon">🦘</span>
+                    <div class="label">Jump</div>
+                </div>
+                <div class="action-item" onclick="makeCharacterSleep()">
+                    <span class="icon">😴</span>
+                    <div class="label">Sleep</div>
+                </div>
+                <div class="action-item" onclick="giveGift()">
+                    <span class="icon">🎁</span>
+                    <div class="label">Gift</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feed Panel -->
+        <div class="action-panel">
+            <div class="panel-title">🍔 Feed Your Buddy</div>
+            <div class="action-grid" id="feedGrid">
+                <div class="action-item" onclick="feedItem('chocolate', '🍫', 15)">
+                    <span class="icon">🍫</span>
+                    <div class="label">Chocolate</div>
+                    <div class="cost">+15 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('juice', '🧃', 12)">
+                    <span class="icon">🧃</span>
+                    <div class="label">Juice</div>
+                    <div class="cost">+12 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('apple', '🍎', 20)">
+                    <span class="icon">🍎</span>
+                    <div class="label">Apple</div>
+                    <div class="cost">+20 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('banana', '🍌', 18)">
+                    <span class="icon">🍌</span>
+                    <div class="label">Banana</div>
+                    <div class="cost">+18 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('carrot', '🥕', 22)">
+                    <span class="icon">🥕</span>
+                    <div class="label">Carrot</div>
+                    <div class="cost">+22 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('broccoli', '🥦', 25)">
+                    <span class="icon">🥦</span>
+                    <div class="label">Broccoli</div>
+                    <div class="cost">+25 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('pizza', '🍕', 10)">
+                    <span class="icon">🍕</span>
+                    <div class="label">Pizza</div>
+                    <div class="cost">+10 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('icecream', '🍦', 8)">
+                    <span class="icon">🍦</span>
+                    <div class="label">Ice Cream</div>
+                    <div class="cost">+8 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('burger', '🍔', 12)">
+                    <span class="icon">🍔</span>
+                    <div class="label">Burger</div>
+                    <div class="cost">+12 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('donut', '🍩', 8)">
+                    <span class="icon">🍩</span>
+                    <div class="label">Donut</div>
+                    <div class="cost">+8 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('watermelon', '🍉', 20)">
+                    <span class="icon">🍉</span>
+                    <div class="label">Watermelon</div>
+                    <div class="cost">+20 ❤️</div>
+                </div>
+                <div class="action-item" onclick="feedItem('cake', '🎂', 15)">
+                    <span class="icon">🎂</span>
+                    <div class="label">Cake</div>
+                    <div class="cost">+15 ❤️</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Play Panel -->
+        <div class="action-panel">
+            <div class="panel-title">🎮 Play Mini Games</div>
+            <div class="action-grid">
+                <div class="action-item" onclick="openMiniGame('memory')">
+                    <span class="icon">🧩</span>
+                    <div class="label">Memory Match</div>
+                    <div class="cost">💰 10 coins</div>
+                </div>
+                <div class="action-item" onclick="openMiniGame('catch')">
+                    <span class="icon">🎯</span>
+                    <div class="label">Catch Game</div>
+                    <div class="cost">💰 15 coins</div>
+                </div>
+                <div class="action-item" onclick="openMiniGame('quiz')">
+                    <span class="icon">❓</span>
+                    <div class="label">Quiz Master</div>
+                    <div class="cost">💰 20 coins</div>
+                </div>
+                <div class="action-item" onclick="openMiniGame('reaction')">
+                    <span class="icon">⚡</span>
+                    <div class="label">Reaction Test</div>
+                    <div class="cost">💰 25 coins</div>
+                </div>
+                <div class="action-item" onclick="openMiniGame('puzzle')">
+                    <span class="icon">🧠</span>
+                    <div class="label">Puzzle Solver</div>
+                    <div class="cost">💰 30 coins</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clean Panel -->
+        <div class="action-panel">
+            <div class="panel-title">🧹 Cleaning Activities</div>
+            <div class="action-grid">
+                <div class="action-item" onclick="openCleaning('bathroom')">
+                    <span class="icon">🚿</span>
+                    <div class="label">Bathroom</div>
+                    <div class="cost">💰 20 coins</div>
+                </div>
+                <div class="action-item" onclick="openCleaning('house')">
+                    <span class="icon">🏠</span>
+                    <div class="label">House</div>
+                    <div class="cost">💰 25 coins</div>
+                </div>
+                <div class="action-item" onclick="openCleaning('car')">
+                    <span class="icon">🚗</span>
+                    <div class="label">Car Wash</div>
+                    <div class="cost">💰 30 coins</div>
+                </div>
+                <div class="action-item" onclick="openCleaning('garden')">
+                    <span class="icon">🌻</span>
+                    <div class="label">Garden</div>
+                    <div class="cost">💰 35 coins</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Modal -->
+    <div class="modal" id="shopModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🛒 Shop - Buy Items</div>
+                <button class="close-btn" onclick="closeModal('shopModal')">×</button>
+            </div>
+            <div class="shop-grid" id="shopContent"></div>
+        </div>
+    </div>
+
+    <!-- Achievements Modal -->
+    <div class="modal" id="achievementsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🏆 Achievements</div>
+                <button class="close-btn" onclick="closeModal('achievementsModal')">×</button>
+            </div>
+            <div class="achievement-grid" id="achievementsContent"></div>
+        </div>
+    </div>
+
+    <!-- Mini Game Modal -->
+    <div class="modal" id="miniGameModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="miniGameTitle">Mini Game</div>
+                <button class="close-btn" onclick="closeModal('miniGameModal')">×</button>
+            </div>
+            <div id="miniGameContent"></div>
+        </div>
+    </div>
+
+    <!-- Cleaning Modal -->
+    <div class="modal" id="cleaningModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="cleaningTitle">Cleaning Activity</div>
+                <button class="close-btn" onclick="closeModal('cleaningModal')">×</button>
+            </div>
+            <div id="cleaningContent"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="icon" id="toastIcon">🎉</div>
+        <div class="content">
+            <h4 id="toastTitle">Notification</h4>
+            <p id="toastMessage">Message</p>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let gameState = {
+            username: '',
+            buddyName: 'Buddy',
+            skinColor: '#ffdbac',
+            shirtColor: '#3498db',
+            hairColor: '#4a3728',
+            coins: 100,
+            level: 1,
+            xp: 0,
+            xpToNext: 100,
+            happiness: 50,
+            health: 100,
+            energy: 70,
+            hunger: 50,
+            environment: 'room',
+            timeOfDay: 'day',
+            weather: 'clear',
+            isFallen: false,
+            isAnimating: false,
+            ownedItems: [],
+            equippedItems: {
+                hat: null,
+                glasses: null,
+                pet: null
+            },
+            achievements: [],
+            stats: {
+                interactions: 0,
+                foodsEaten: 0,
+                gamesPlayed: 0,
+                cleaningsDone: 0
+            }
+        };
+
+        // Shop Items
+        const shopItems = [
+            { id: 'hat_crown', name: '👑 Crown', price: 100, type: 'hat', emoji: '👑' },
+            { id: 'hat_cap', name: '🧢 Cap', price: 50, type: 'hat', emoji: '🧢' },
+            { id: 'hat_wizard', name: '🧙 Wizard Hat', price: 150, type: 'hat', emoji: '🎩' },
+            { id: 'glasses_cool', name: '😎 Cool Glasses', price: 75, type: 'glasses', emoji: '🕶️' },
+            { id: 'glasses_nerd', name: '🤓 Nerd Glasses', price: 60, type: 'glasses', emoji: '👓' },
+            { id: 'pet_dog', name: '🐕 Dog', price: 200, type: 'pet', emoji: '🐕' },
+            { id: 'pet_cat', name: '🐱 Cat', price: 200, type: 'pet', emoji: '🐱' },
+            { id: 'pet_rabbit', name: '🐰 Rabbit', price: 180, type: 'pet', emoji: '🐰' },
+        ];
+
+        // Achievements
+        const achievements = [
+            { id: 'first_feed', icon: '🍎', title: 'First Meal', desc: 'Feed your buddy for the first time', check: () => gameState.stats.foodsEaten >= 1 },
+            { id: 'foodie', icon: '🍔', title: 'Foodie', desc: 'Feed your buddy 50 times', check: () => gameState.stats.foodsEaten >= 50 },
+            { id: 'first_game', icon: '🎮', title: 'First Play', desc: 'Play a mini game', check: () => gameState.stats.gamesPlayed >= 1 },
+            { id: 'gamer', icon: '🕹️', title: 'Gamer', desc: 'Play 20 mini games', check: () => gameState.stats.gamesPlayed >= 20 },
+            { id: 'rich', icon: '💰', title: 'Rich', desc: 'Earn 1000 coins', check: () => gameState.coins >= 1000 },
+            { id: 'level5', icon: '⭐', title: 'Rising Star', desc: 'Reach level 5', check: () => gameState.level >= 5 },
+            { id: 'happy100', icon: '😄', title: 'Pure Joy', desc: 'Reach 100 happiness', check: () => gameState.happiness >= 100 },
+            { id: 'cleaner', icon: '🧹', title: 'Neat Freak', desc: 'Complete 10 cleaning tasks', check: () => gameState.stats.cleaningsDone >= 10 },
+            { id: 'collector', icon: '🎒', title: 'Collector', desc: 'Own 5 items', check: () => gameState.ownedItems.length >= 5 },
+            { id: 'interactions100', icon: '🤝', title: 'Best Friends', desc: '100 interactions', check: () => gameState.stats.interactions >= 100 },
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupLogin();
+            setupCharacterInteraction();
+            document.addEventListener('mousemove', moveEyes);
+            startGameLoop();
+        });
+
+        // Login Setup
+        function setupLogin() {
+            // Color picker for skin
+            document.querySelectorAll('#skinColorPicker .color-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('#skinColorPicker .color-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    gameState.skinColor = this.dataset.color;
+                });
+            });
+
+            // Color picker for shirt
+            document.querySelectorAll('#shirtColorPicker .color-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('#shirtColorPicker .color-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    gameState.shirtColor = this.dataset.color;
+                });
+            });
+
+            // Form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value.trim();
+                const buddyName = document.getElementById('buddyName').value.trim();
+                if (username && username.length >= 2) {
+                    gameState.username = username;
+                    gameState.buddyName = buddyName;
+                    startGame();
+                }
+            });
+        }
+
+        function startGame() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('gameScreen').classList.add('active');
+            
+            // Set user info
+            const avatar = gameState.username.charAt(0).toUpperCase();
+            document.getElementById('userAvatar').innerHTML = `${avatar}<div class="level-badge" id="levelBadge">1</div>`;
+            document.getElementById('displayName').textContent = gameState.username;
+            document.getElementById('buddyNameDisplay').textContent = gameState.buddyName;
+            
+            // Apply character customization
+            applyCustomization();
+            
+            updateUI();
+            showToast('🎉', 'Welcome!', `Welcome ${gameState.username}! Take care of ${gameState.buddyName}!`);
+            speakText(`Welcome ${gameState.username}! I am ${gameState.buddyName}. Let's have fun together!`);
+        }
+
+        function applyCustomization() {
+            document.getElementById('head').style.background = `linear-gradient(180deg, ${gameState.skinColor} 0%, ${adjustColor(gameState.skinColor, -10)} 100%)`;
+            document.getElementById('body').style.background = `linear-gradient(180deg, ${gameState.shirtColor} 0%, ${adjustColor(gameState.shirtColor, -10)} 100%)`;
+            document.getElementById('hair').style.background = gameState.hairColor;
+            document.getElementById('armLeft').style.background = `linear-gradient(180deg, ${gameState.skinColor} 0%, ${adjustColor(gameState.skinColor, -10)} 100%)`;
+            document.getElementById('armRight').style.background = `linear-gradient(180deg, ${gameState.skinColor} 0%, ${adjustColor(gameState.skinColor, -10)} 100%)`;
+        }
+
+        function adjustColor(color, percent) {
+            const num = parseInt(color.replace("#",""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 +
+                (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255))
+                .toString(16).slice(1);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                location.reload();
+            }
+        }
+
+        // Character Interaction
+        function setupCharacterInteraction() {
+            const head = document.getElementById('head');
+            const body = document.getElementById('body');
+
+            head.addEventListener('click', function(e) {
+                e.stopPropagation();
+                hitPart('head', e);
+            });
+
+            body.addEventListener('click', function(e) {
+                e.stopPropagation();
+                hitPart('body', e);
+            });
+        }
+
+        function hitPart(part, event) {
+            if (gameState.isAnimating) return;
+            
+            gameState.isAnimating = true;
+            const character = document.getElementById('character');
+            const mouth = document.getElementById('mouth');
+            const eyes = document.querySelectorAll('.eye');
+            
+            // Create hit effect
+            const effect = document.createElement('div');
+            effect.className = 'hit-effect';
+            effect.innerHTML = '💥';
+            effect.style.left = event.clientX + 'px';
+            effect.style.top = event.clientY + 'px';
+            effect.style.position = 'fixed';
+            effect.style.fontSize = '40px';
+            document.body.appendChild(effect);
+            setTimeout(() => effect.remove(), 600);
+            
+            // Reactions
+            mouth.classList.add('sad');
+            eyes.forEach(eye => eye.classList.add('closed'));
+            
+            gameState.happiness = Math.max(0, gameState.happiness - 15);
+            gameState.coins = Math.max(0, gameState.coins - 5);
+            gameState.stats.interactions++;
+            
+            const messages = {
+                head: ['Ouch! My head! 😵', 'That really hurt! 😢', 'Why did you hit me? 🥺', 'Please stop! 😭'],
+                body: ['My stomach hurts! 😣', 'That was painful! 😭', 'Why would you do that? 😔', 'I thought we were friends! 💔']
+            };
+            
+            const msg = messages[part][Math.floor(Math.random() * messages[part].length)];
+            showMessage(msg);
+            speakText(msg.replace(/[😵😢🥺😭😣😔💔]/g, ''));
+            
+            // Fall down if happiness too low
+            if (gameState.happiness < 20 && !gameState.isFallen) {
+                setTimeout(() => fallDown(), 500);
+            }
+            
+            updateUI();
+            checkAchievements();
+            
+            setTimeout(() => {
+                mouth.classList.remove('sad');
+                eyes.forEach(eye => eye.classList.remove('closed'));
+                gameState.isAnimating = false;
+            }, 800);
+        }
+
+        function fallDown() {
+            const character = document.getElementById('character');
+            character.classList.add('fall-down');
+            gameState.isFallen = true;
+            showMessage('I fell down! Help me up! 😵');
+            speakText('I fell down! Please help me get up!');
+            
+            setTimeout(() => {
+                if (confirm(`${gameState.buddyName} fell down! Help them get up?`)) {
+                    getUp();
+                }
+            }, 1000);
+        }
+
+        function getUp() {
+            const character = document.getElementById('character');
+            character.classList.remove('fall-down');
+            character.classList.add('get-up');
+            gameState.isFallen = false;
+            gameState.happiness = Math.min(100, gameState.happiness + 30);
+            gameState.coins += 10;
+            addXP(20);
+            
+            showMessage('Thank you for helping! 😊');
+            speakText('Thank you so much for helping me up!');
+            updateUI();
+            
+            setTimeout(() => {
+                character.classList.remove('get-up');
+            }, 600);
+        }
+
+        // Day/Night & Weather
+        function toggleDayNight() {
+            gameState.timeOfDay = gameState.timeOfDay === 'day' ? 'night' : 'day';
+            const canvas = document.getElementById('sceneCanvas');
+            const sun = document.getElementById('sun');
+            const moon = document.getElementById('moon');
+            const timeDisplay = document.getElementById('timeDisplay');
+            
+            canvas.classList.remove('day', 'night');
+            canvas.classList.add(gameState.timeOfDay);
+            
+            if (gameState.timeOfDay === 'day') {
+                sun.style.display = 'block';
+                moon.style.display = 'none';
+                timeDisplay.textContent = '🌅 Day Time';
+                removeStars();
+            } else {
+                sun.style.display = 'none';
+                moon.style.display = 'block';
+                timeDisplay.textContent = '🌙 Night Time';
+                createStars();
+            }
+        }
+
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            container.innerHTML = '';
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 60 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function removeStars() {
+            document.getElementById('starsContainer').innerHTML = '';
+        }
+
+        function changeWeather(weather) {
+            gameState.weather = weather;
+            const container = document.getElementById('weatherContainer');
+            container.innerHTML = '';
+            
+            // Update button states
+            document.querySelectorAll('.weather-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            switch(weather) {
+                case 'rain':
+                    for (let i = 0; i < 50; i++) {
+                        const rain = document.createElement('div');
+                        rain.className = 'rain';
+                        rain.style.left = Math.random() * 100 + '%';
+                        rain.style.animationDelay = Math.random() * 1 + 's';
+                        container.appendChild(rain);
+                    }
+                    break;
+                case 'snow':
+                    for (let i = 0; i < 30; i++) {
+                        const snow = document.createElement('div');
+                        snow.className = 'snow';
+                        snow.style.left = Math.random() * 100 + '%';
+                        snow.style.animationDelay = Math.random() * 4 + 's';
+                        container.appendChild(snow);
+                    }
+                    break;
+                case 'storm':
+                    for (let i = 0; i < 70; i++) {
+                        const rain = document.createElement('div');
+                        rain.className = 'rain';
+                        rain.style.left = Math.random() * 100 + '%';
+                        rain.style.animationDelay = Math.random() * 0.5 + 's';
+                        rain.style.animationDuration = '0.5s';
+                        container.appendChild(rain);
+                    }
+                    setInterval(() => {
+                        if (gameState.weather === 'storm') {
+                            const lightning = document.getElementById('lightning');
+                            lightning.style.opacity = '1';
+                            setTimeout(() => lightning.style.opacity = '0', 100);
+                        }
+                    }, 3000);
+                    break;
+            }
+        }
+
+        // Environment
+        function changeEnvironment(env) {
+            gameState.environment = env;
+            const canvas = document.getElementById('sceneCanvas');
+            
+            canvas.classList.remove('room', 'outdoor', 'beach');
+            canvas.classList.add(env);
+            
+            document.querySelectorAll('.env-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.env-btn').classList.add('active');
+            
+            showMessage(`Welcome to the ${env}! 🌟`);
+        }
+
+        // Actions
+        function makeCharacterDance() {
+            if (gameState.isAnimating) return;
+            
+            gameState.isAnimating = true;
+            const character = document.getElementById('character');
+            const mouth = document.getElementById('mouth');
+            
+            character.classList.add('dance');
+            mouth.classList.add('laugh');
+            
+            gameState.happiness = Math.min(100, gameState.happiness + 25);
+            gameState.energy = Math.max(0, gameState.energy - 10);
+            addXP(15);
+            
+            showMessage('I love dancing! 💃✨');
+            speakText('Yay! Dancing is so much fun!');
+            createParticles('🎵', 10);
+            
+            setTimeout(() => {
+                character.classList.remove('dance');
+                mouth.classList.remove('laugh');
+                gameState.isAnimating = false;
+            }, 3000);
+            
+            updateUI();
+        }
+
+        function makeCharacterJump() {
+            if (gameState.isAnimating) return;
+            
+            gameState.isAnimating = true;
+            const character = document.getElementById('character');
+            const mouth = document.getElementById('mouth');
+            
+            character.classList.add('jump');
+            mouth.classList.add('smile');
+            
+            gameState.happiness = Math.min(100, gameState.happiness + 10);
+            addXP(5);
+            
+            showMessage('Whee! So high! 🦘');
+            speakText('Jumping is fun!');
+            
+            setTimeout(() => {
+                character.classList.remove('jump');
+                mouth.classList.remove('smile');
+                gameState.isAnimating = false;
+            }, 600);
+            
+            updateUI();
+        }
+
+        function makeCharacterSleep() {
+            if (gameState.isAnimating) return;
+            
+            gameState.isAnimating = true;
+            const eyes = document.querySelectorAll('.eye');
+            
+            eyes.forEach(eye => eye.classList.add('closed'));
+            
+            gameState.energy = Math.min(100, gameState.energy + 40);
+            gameState.health = Math.min(100, gameState.health + 20);
+            addXP(10);
+            
+            createParticles('💤', 5);
+            showMessage('Good night... Zzz 😴');
+            speakText('Good night, I need some rest');
+            
+            setTimeout(() => {
+                eyes.forEach(eye => eye.classList.remove('closed'));
+                showMessage('I feel refreshed! 😊');
+                gameState.isAnimating = false;
+            }, 3000);
+            
+            updateUI();
+        }
+
+        function giveGift() {
+            gameState.happiness = Math.min(100, gameState.happiness + 30);
+            gameState.coins += 20;
+            addXP(25);
+            
+            const mouth = document.getElementById('mouth');
+            const eyes = document.querySelectorAll('.eye');
+            
+            mouth.classList.add('laugh');
+            eyes.forEach(eye => eye.classList.add('hearts'));
+            
+            createParticles('❤️', 15);
+            showMessage('A gift for me? Thank you! 🎁❤️');
+            speakText('Wow! A gift for me? You are the best!');
+            
+            setTimeout(() => {
+                mouth.classList.remove('laugh');
+                eyes.forEach(eye => eye.classList.remove('hearts'));
+            }, 2000);
+            
+            updateUI();
+            checkAchievements();
+        }
+
+        // Feeding
+        function feedItem(item, emoji, happiness) {
+            if (gameState.isAnimating) return;
+            
+            gameState.isAnimating = true;
+            const mouth = document.getElementById('mouth');
+            
+            mouth.classList.add('smile');
+            gameState.happiness = Math.min(100, gameState.happiness + happiness);
+            gameState.hunger = Math.min(100, gameState.hunger + 25);
+            gameState.health = Math.min(100, gameState.health + 10);
+            gameState.coins += 5;
+            gameState.stats.foodsEaten++;
+            addXP(10);
+            
+            createParticles(emoji, 8);
+            showMessage(`Yummy ${item}! 😋`);
+            speakText(`Thank you for the ${item}! It's delicious!`);
+            updateUI();
+            checkAchievements();
+            
+            setTimeout(() => {
+                mouth.classList.remove('smile');
+                gameState.isAnimating = false;
+            }, 1000);
+        }
+
+        // Shop
+        function openShop() {
+            const modal = document.getElementById('shopModal');
+            const content = document.getElementById('shopContent');
+            
+            let html = '';
+            shopItems.forEach(item => {
+                const owned = gameState.ownedItems.includes(item.id);
+                html += `
+                    <div class="shop-item ${owned ? 'owned' : ''}">
+                        <div class="icon">${item.emoji}</div>
+                        <div class="name">${item.name}</div>
+                        <div class="price">${owned ? '✓ Owned' : '💰 ' + item.price}</div>
+                        <button onclick="buyItem('${item.id}', ${item.price})" ${owned ? 'disabled' : ''}>
+                            ${owned ? 'Owned' : 'Buy'}
+                        </button>
+                        ${owned ? `<button onclick="equipItem('${item.id}', '${item.type}', '${item.emoji}')" style="margin-top: 5px;">Equip</button>` : ''}
+                    </div>
+                `;
+            });
+            
+            content.innerHTML = html;
+            modal.classList.add('show');
+        }
+
+        function buyItem(itemId, price) {
+            if (gameState.coins >= price) {
+                gameState.coins -= price;
+                gameState.ownedItems.push(itemId);
+                updateUI();
+                showToast('🛒', 'Purchase Complete!', 'Item added to your collection!');
+                speakText('Thank you for buying me something!');
+                openShop(); // Refresh
+                checkAchievements();
+            } else {
+                showToast('❌', 'Not Enough Coins', `You need ${price - gameState.coins} more coins!`);
+                speakText('We need more coins for that.');
+            }
+        }
+
+        function equipItem(itemId, type, emoji) {
+            gameState.equippedItems[type] = emoji;
+            
+            const accessories = document.getElementById('accessories');
+            
+            if (type === 'hat') {
+                accessories.querySelector('.hat')?.remove();
+                const hat = document.createElement('div');
+                hat.className = 'hat';
+                hat.textContent = emoji;
+                accessories.appendChild(hat);
+            } else if (type === 'glasses') {
+                accessories.querySelector('.glasses')?.remove();
+                const glasses = document.createElement('div');
+                glasses.className = 'glasses';
+                glasses.textContent = emoji;
+                accessories.appendChild(glasses);
+            } else if (type === 'pet') {
+                const pet = document.getElementById('pet');
+                pet.textContent = emoji;
+                pet.style.display = 'block';
+            }
+            
+            showToast('✨', 'Item Equipped!', 'Looking good!');
+            speakText('Wow, I look amazing!');
+        }
+
+        function petInteract() {
+            gameState.happiness = Math.min(100, gameState.happiness + 5);
+            addXP(5);
+            showMessage('My pet is happy! 🐾');
+            createParticles('❤️', 3);
+            updateUI();
+        }
+
+        // Achievements
+        function openAchievements() {
+            const modal = document.getElementById('achievementsModal');
+            const content = document.getElementById('achievementsContent');
+            
+            let html = '';
+            achievements.forEach(achievement => {
+                const unlocked = gameState.achievements.includes(achievement.id);
+                html += `
+                    <div class="achievement-card ${unlocked ? 'unlocked' : ''}">
+                        <div class="icon">${achievement.icon}</div>
+                        <div class="achievement-info">
+                            <h4>${achievement.title}</h4>
+                            <p>${achievement.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            content.innerHTML = html;
+            modal.classList.add('show');
+        }
+
+        function checkAchievements() {
+            achievements.forEach(achievement => {
+                if (!gameState.achievements.includes(achievement.id) && achievement.check()) {
+                    gameState.achievements.push(achievement.id);
+                    showToast('🏆', 'Achievement Unlocked!', achievement.title);
+                    gameState.coins += 50;
+                    addXP(50);
+                    updateUI();
+                }
+            });
+        }
+
+        // Mini Games (Enhanced versions with rewards)
+        function openMiniGame(game) {
+            const modal = document.getElementById('miniGameModal');
+            const title = document.getElementById('miniGameTitle');
+            const content = document.getElementById('miniGameContent');
+            
+            modal.classList.add('show');
+            gameState.stats.gamesPlayed++;
+            
+            switch(game) {
+                case 'memory':
+                    title.textContent = '🧩 Memory Match Game';
+                    content.innerHTML = createMemoryGame();
+                    break;
+                case 'catch':
+                    title.textContent = '🎯 Catch the Falling Items';
+                    content.innerHTML = createCatchGame();
+                    break;
+                case 'quiz':
+                    title.textContent = '❓ Quick Quiz';
+                    content.innerHTML = createQuizGame();
+                    break;
+                case 'reaction':
+                    title.textContent = '⚡ Reaction Speed Test';
+                    content.innerHTML = createReactionGame();
+                    break;
+                case 'puzzle':
+                    title.textContent = '🧠 Number Puzzle';
+                    content.innerHTML = createPuzzleGame();
+                    break;
+            }
+            
+            checkAchievements();
+        }
+
+        function createMemoryGame() {
+            const emojis = ['🍎', '🍌', '🍕', '🎮', '⚽', '🎨', '🎵', '⭐'];
+            const cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+            
+            let html = '<div class="mini-game"><div class="game-area"><div class="clean-area">';
+            cards.forEach((emoji, i) => {
+                html += `<div class="clean-part" onclick="flipCard(this, '${emoji}')" data-emoji="${emoji}">
+                    <span style="opacity: 0;">?</span>
+                </div>`;
+            });
+            html += '</div><div class="progress-container"><div class="progress-item">';
+            html += '<div class="progress-label"><span>Matches Found</span><span id="memoryScore">0/8</span></div></div></div></div></div>';
+            
+            window.memoryGame = { flipped: [], matches: 0 };
+            return html;
+        }
+
+        function flipCard(card, emoji) {
+            if (card.classList.contains('clean') || window.memoryGame.flipped.length >= 2) return;
+            
+            card.innerHTML = emoji;
+            card.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            window.memoryGame.flipped.push({ card, emoji });
+            
+            if (window.memoryGame.flipped.length === 2) {
+                setTimeout(() => {
+                    const [first, second] = window.memoryGame.flipped;
+                    if (first.emoji === second.emoji) {
+                        first.card.classList.add('clean');
+                        second.card.classList.add('clean');
+                        window.memoryGame.matches++;
+                        document.getElementById('memoryScore').textContent = window.memoryGame.matches + '/8';
+                        
+                        if (window.memoryGame.matches === 8) {
+                            gameState.coins += 50;
+                            gameState.happiness = Math.min(100, gameState.happiness + 30);
+                            addXP(50);
+                            updateUI();
+                            showMessage('Perfect! You won! 🎉');
+                            speakText('Wow! You won the memory game!');
+                        }
+                    } else {
+                        first.card.innerHTML = '<span style="opacity: 0;">?</span>';
+                        first.card.style.background = 'linear-gradient(135deg, #8B4513 0%, #654321 100%)';
+                        second.card.innerHTML = '<span style="opacity: 0;">?</span>';
+                        second.card.style.background = 'linear-gradient(135deg, #8B4513 0%, #654321 100%)';
+                    }
+                    window.memoryGame.flipped = [];
+                }, 600);
+            }
+        }
+
+        function createCatchGame() {
+            return `
+                <div class="mini-game">
+                    <div class="game-title">Catch the falling items! Time: <span id="catchTimer">20</span>s</div>
+                    <div class="game-area" style="position: relative; min-height: 400px; overflow: hidden;">
+                        <div id="catcher" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; cursor: pointer;"></div>
+                        <div id="catchScore" style="position: absolute; top: 10px; left: 10px; font-size: 24px; font-weight: bold;">Score: 0</div>
+                    </div>
+                    <button class="game-btn" onclick="startCatchGame()">Start Game</button>
+                </div>
+            `;
+        }
+
+        function startCatchGame() {
+            let score = 0;
+            let timeLeft = 20;
+            const gameArea = document.querySelector('#miniGameModal .game-area');
+            const catcher = document.getElementById('catcher');
+            const scoreDisplay = document.getElementById('catchScore');
+            const timerDisplay = document.getElementById('catchTimer');
+            
+            gameArea.addEventListener('mousemove', (e) => {
+                const rect = gameArea.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                catcher.style.left = Math.max(40, Math.min(x, rect.width - 40)) + 'px';
+            });
+            
+            const timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    clearInterval(spawnInterval);
+                    gameState.coins += score;
+                    gameState.happiness = Math.min(100, gameState.happiness + Math.floor(score / 10));
+                    addXP(score);
+                    updateUI();
+                    showMessage(`Game Over! You scored ${score}! 🎉`);
+                    speakText(`Great job! You scored ${score} points!`);
+                }
+            }, 1000);
+            
+            const spawnInterval = setInterval(() => {
+                const item = document.createElement('div');
+                item.textContent = ['🍎', '🍌', '🍕', '🍔', '🍦', '⭐'][Math.floor(Math.random() * 6)];
+                item.style.position = 'absolute';
+                item.style.fontSize = '40px';
+                item.style.left = Math.random() * 90 + '%';
+                item.style.top = '0px';
+                item.style.transition = 'top 3s linear';
+                gameArea.appendChild(item);
+                
+                setTimeout(() => item.style.top = '100%', 10);
+                
+                const checkCollision = setInterval(() => {
+                    const itemRect = item.getBoundingClientRect();
+                    const catcherRect = catcher.getBoundingClientRect();
+                    
+                    if (itemRect.bottom >= catcherRect.top &&
+                        itemRect.left < catcherRect.right &&
+                        itemRect.right > catcherRect.left) {
+                        score += 10;
+                        scoreDisplay.textContent = 'Score: ' + score;
+                        item.remove();
+                        clearInterval(checkCollision);
+                    }
+                }, 50);
+                
+                setTimeout(() => {
+                    item.remove();
+                    clearInterval(checkCollision);
+                }, 3000);
+            }, 1000);
+        }
+
+        function createQuizGame() {
+            const questions = [
+                { q: 'What is 7 × 8?', options: ['54', '56', '58', '62'], correct: 1 },
+                { q: 'Capital of Japan?', options: ['Seoul', 'Beijing', 'Tokyo', 'Bangkok'], correct: 2 },
+                { q: 'How many continents?', options: ['5', '6', '7', '8'], correct: 2 },
+                { q: 'Largest ocean?', options: ['Atlantic', 'Indian', 'Arctic', 'Pacific'], correct: 3 },
+                { q: 'What is 15 + 27?', options: ['40', '42', '44', '46'], correct: 1 }
+            ];
+            
+            let currentQ = 0;
+            let score = 0;
+            let html = `<div class="mini-game"><div class="game-area" id="quizArea">`;
+            
+            function showQuestion() {
+                const q = questions[currentQ];
+                let qHtml = `<div style="text-align: center;"><h3 style="margin: 20px 0; font-size: 22px;">Question ${currentQ + 1}/5</h3>`;
+                qHtml += `<h2 style="margin-bottom: 30px;">${q.q}</h2>`;
+                q.options.forEach((opt, i) => {
+                    qHtml += `<button class="game-btn" style="margin: 10px; min-width: 200px;" onclick="checkQuizAnswer(${i})">${opt}</button><br>`;
+                });
+                qHtml += '</div>';
+                return qHtml;
+            }
+            
+            html += showQuestion() + '</div></div>';
+            
+            window.quizState = { questions, currentQ: 0, score: 0 };
+            return html;
+        }
+
+        function checkQuizAnswer(answer) {
+            const q = window.quizState.questions[window.quizState.currentQ];
+            
+            if (answer === q.correct) {
+                window.quizState.score += 20;
+                showMessage('Correct! +20 points! 🎉');
+                speakText('Correct answer!');
+            } else {
+                showMessage('Wrong answer! Try the next one! 😅');
+                speakText('Oops, that was wrong!');
+            }
+            
+            window.quizState.currentQ++;
+            
+            if (window.quizState.currentQ < window.quizState.questions.length) {
+                setTimeout(() => {
+                    const q = window.quizState.questions[window.quizState.currentQ];
+                    let qHtml = `<div style="text-align: center;"><h3 style="margin: 20px 0; font-size: 22px;">Question ${window.quizState.currentQ + 1}/5</h3>`;
+                    qHtml += `<h2 style="margin-bottom: 30px;">${q.q}</h2>`;
+                    q.options.forEach((opt, i) => {
+                        qHtml += `<button class="game-btn" style="margin: 10px; min-width: 200px;" onclick="checkQuizAnswer(${i})">${opt}</button><br>`;
+                    });
+                    qHtml += '</div>';
+                    document.getElementById('quizArea').innerHTML = qHtml;
+                }, 800);
+            } else {
+                gameState.coins += window.quizState.score;
+                gameState.happiness = Math.min(100, gameState.happiness + 25);
+                addXP(window.quizState.score);
+                updateUI();
+                setTimeout(() => {
+                    document.getElementById('quizArea').innerHTML = `<h2 style="text-align: center;">Quiz Complete! 🎊<br>Final Score: ${window.quizState.score} points!</h2>`;
+                    speakText(`Quiz completed! You scored ${window.quizState.score} points!`);
+                }, 800);
+            }
+        }
+
+        function createReactionGame() {
+            return `
+                <div class="mini-game">
+                    <div class="game-title">Click when you see the 🟢 green circle!</div>
+                    <div class="game-area" id="reactionArea" style="min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                        <button class="game-btn" onclick="startReactionTest()">Start Test</button>
+                    </div>
+                    <div id="reactionResult" style="text-align: center; margin-top: 20px; font-size: 20px; font-weight: bold;"></div>
+                </div>
+            `;
+        }
+
+        function startReactionTest() {
+            const area = document.getElementById('reactionArea');
+            const result = document.getElementById('reactionResult');
+            
+            area.innerHTML = '<div style="width: 100px; height: 100px; background: red; border-radius: 50%; cursor: wait;"></div>';
+            result.textContent = 'Wait for green...';
+            
+            const delay = 2000 + Math.random() * 3000;
+            const startTime = Date.now();
+            
+            setTimeout(() => {
+                const circle = area.querySelector('div');
+                circle.style.background = 'green';
+                circle.style.cursor = 'pointer';
+                result.textContent = 'Click now!';
+                
+                const clickTime = Date.now();
+                
+                circle.onclick = () => {
+                    const reactionTime = Date.now() - clickTime;
+                    result.textContent = `Reaction time: ${reactionTime}ms`;
+                    
+                    let reward = 0;
+                    let message = '';
+                    
+                    if (reactionTime < 200) {
+                        reward = 100;
+                        message = 'Lightning fast! ⚡';
+                    } else if (reactionTime < 300) {
+                        reward = 75;
+                        message = 'Very fast! 🚀';
+                    } else if (reactionTime < 400) {
+                        reward = 50;
+                        message = 'Good reaction! 👍';
+                    } else {
+                        reward = 25;
+                        message = 'Not bad! 😊';
+                    }
+                    
+                    gameState.coins += reward;
+                    addXP(reward);
+                    updateUI();
+                    
+                    area.innerHTML = `<div style="text-align: center;"><h2>${message}</h2><p style="margin-top: 20px;">Earned ${reward} coins!</p><button class="game-btn" onclick="startReactionTest()" style="margin-top: 20px;">Try Again</button></div>`;
+                    speakText(message);
+                };
+            }, delay);
+        }
+
+        function createPuzzleGame() {
+            return `
+                <div class="mini-game">
+                    <div class="game-title">Arrange numbers from 1 to 8!</div>
+                    <div class="game-area">
+                        <div class="clean-area" id="puzzleArea" style="grid-template-columns: repeat(3, 1fr);"></div>
+                        <button class="game-btn" onclick="initPuzzle()" style="margin-top: 20px;">New Game</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initPuzzle() {
+            const numbers = [1, 2, 3, 4, 5, 6, 7, 8, null];
+            numbers.sort(() => Math.random() - 0.5);
+            
+            const area = document.getElementById('puzzleArea');
+            area.innerHTML = '';
+            
+            numbers.forEach((num, i) => {
+                const tile = document.createElement('div');
+                tile.className = 'clean-part';
+                tile.textContent = num || '';
+                tile.style.background = num ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : '#f0f0f0';
+                tile.style.color = 'white';
+                tile.style.fontSize = '32px';
+                tile.style.fontWeight = 'bold';
+                tile.style.cursor = num ? 'pointer' : 'default';
+                
+                if (num) {
+                    tile.onclick = () => moveTile(i, numbers);
+                }
+                
+                area.appendChild(tile);
+            });
+            
+            window.puzzleState = { numbers, moves: 0 };
+        }
+
+        function moveTile(index, numbers) {
+            const emptyIndex = numbers.indexOf(null);
+            const validMoves = [emptyIndex - 1, emptyIndex + 1, emptyIndex - 3, emptyIndex + 3];
+            
+            if (validMoves.includes(index)) {
+                [numbers[index], numbers[emptyIndex]] = [numbers[emptyIndex], numbers[index]];
+                window.puzzleState.moves++;
+                initPuzzle();
+                
+                if (numbers.slice(0, 8).every((n, i) => n === i + 1)) {
+                    const bonus = Math.max(100 - window.puzzleState.moves * 5, 20);
+                    gameState.coins += bonus;
+                    gameState.happiness = Math.min(100, gameState.happiness + 30);
+                    addXP(bonus);
+                    updateUI();
+                    showMessage(`Solved in ${window.puzzleState.moves} moves! +${bonus} coins! 🎉`);
+                    speakText(`Amazing! You solved it in ${window.puzzleState.moves} moves!`);
+                }
+            }
+        }
+
+        // Cleaning
+        function openCleaning(type) {
+            const modal = document.getElementById('cleaningModal');
+            const title = document.getElementById('cleaningTitle');
+            const content = document.getElementById('cleaningContent');
+            
+            modal.classList.add('show');
+            
+            const types = {
+                bathroom: { icon: '🚿', title: 'Clean the Bathroom', parts: 16, reward: 40 },
+                house: { icon: '🏠', title: 'Clean the House', parts: 16, reward: 50 },
+                car: { icon: '🚗', title: 'Wash the Car', parts: 12, reward: 60 },
+                garden: { icon: '🌻', title: 'Clean the Garden', parts: 12, reward: 70 }
+            };
+            
+            const t = types[type];
+            title.textContent = `${t.icon} ${t.title}`;
+            
+            let html = `<div class="mini-game">
+                <div class="game-title">Click each dirty part to clean it! Reward: ${t.reward} coins</div>
+                <div class="clean-area" id="cleanArea">`;
+            
+            for (let i = 0; i < t.parts; i++) {
+                html += `<div class="clean-part dirty" onclick="cleanPart(this, '${type}', ${t.reward})">💩</div>`;
+            }
+            
+            html += `</div>
+                <div class="progress-container">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span id="cleanProgress">0/${t.parts}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="cleanBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+            
+            content.innerHTML = html;
+            window.cleaningState = { cleaned: 0, total: t.parts, type, reward: t.reward };
+        }
+
+        function cleanPart(element, type, reward) {
+            if (element.classList.contains('clean')) return;
+            
+            element.classList.remove('dirty');
+            element.classList.add('clean');
+            element.textContent = '✨';
+            
+            window.cleaningState.cleaned++;
+            const progress = (window.cleaningState.cleaned / window.cleaningState.total * 100);
+            
+            document.getElementById('cleanProgress').textContent = 
+                `${window.cleaningState.cleaned}/${window.cleaningState.total}`;
+            document.getElementById('cleanBar').style.width = progress + '%';
+            
+            gameState.coins += 3;
+            addXP(5);
+            updateUI();
+            
+            if (window.cleaningState.cleaned === window.cleaningState.total) {
+                gameState.coins += reward;
+                gameState.happiness = Math.min(100, gameState.happiness + 30);
+                gameState.stats.cleaningsDone++;
+                addXP(reward);
+                updateUI();
+                showMessage('Perfect cleaning! So shiny! ✨');
+                speakText('Wow! Everything is so clean now! Thank you!');
+                checkAchievements();
+            }
+        }
+
+        // XP and Leveling
+        function addXP(amount) {
+            gameState.xp += amount;
+            
+            while (gameState.xp >= gameState.xpToNext) {
+                gameState.xp -= gameState.xpToNext;
+                gameState.level++;
+                gameState.xpToNext = Math.floor(gameState.xpToNext * 1.5);
+                showToast('🎊', 'Level Up!', `You reached level ${gameState.level}!`);
+                speakText(`Congratulations! We reached level ${gameState.level}!`);
+                gameState.coins += 50;
+            }
+            
+            updateUI();
+            checkAchievements();
+        }
+
+        // Speech Synthesis
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 1.1;
+                utterance.pitch = 1.2;
+                utterance.volume = 0.8;
+                
+                const voices = speechSynthesis.getVoices();
+                const preferredVoice = voices.find(voice => 
+                    voice.name.includes('Female') || voice.name.includes('Samantha')
+                ) || voices[0];
+                
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+                
+                const indicator = document.getElementById('voiceIndicator');
+                indicator.style.display = 'flex';
+                
+                utterance.onend = () => {
+                    indicator.style.display = 'none';
+                };
+            }
+        }
+
+        // UI Updates
+        function updateUI() {
+            document.getElementById('coinsValue').textContent = '💰 ' + gameState.coins;
+            document.getElementById('levelValue').textContent = gameState.level;
+            document.getElementById('happinessValue').textContent = '❤️ ' + gameState.happiness;
+            document.getElementById('levelBadge').textContent = gameState.level;
+            
+            const xpPercent = (gameState.xp / gameState.xpToNext) * 100;
+            document.getElementById('xpFill').style.width = xpPercent + '%';
+        }
+
+        function showMessage(text) {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.classList.add('show');
+            setTimeout(() => msg.classList.remove('show'), 3000);
+        }
+
+        function showToast(icon, title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // Utilities
+        function createParticles(emoji, count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.textContent = emoji;
+                    particle.style.fontSize = '30px';
+                    particle.style.left = (35 + Math.random() * 30) + '%';
+                    particle.style.top = '40%';
+                    document.getElementById('sceneCanvas').appendChild(particle);
+                    setTimeout(() => particle.remove(), 2000);
+                }, i * 100);
+            }
+        }
+
+        function blinkEyes() {
+            const eyes = document.querySelectorAll('.eye');
+            eyes.forEach(eye => eye.classList.add('closed'));
+            setTimeout(() => {
+                eyes.forEach(eye => eye.classList.remove('closed'));
+            }, 200);
+        }
+
+        function moveEyes(e) {
+            const pupils = document.querySelectorAll('.pupil');
+            const eyes = document.querySelectorAll('.eye');
+            
+            eyes.forEach((eye, index) => {
+                if (!eye.classList.contains('closed')) {
+                    const rect = eye.getBoundingClientRect();
+                    const eyeX = rect.left + rect.width / 2;
+                    const eyeY = rect.top + rect.height / 2;
+                    
+                    const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+                    const distance = Math.min(7, rect.width / 4);
+                    
+                    const pupilX = Math.cos(angle) * distance;
+                    const pupilY = Math.sin(angle) * distance;
+                    
+                    pupils[index].style.transform = 
+                        `translate(calc(-50% + ${pupilX}px), calc(-50% + ${pupilY}px))`;
+                }
+            });
+        }
+
+        // Game Loop
+        function startGameLoop() {
+            setInterval(() => {
+                if (!gameState.isFallen) {
+                    gameState.hunger = Math.max(0, gameState.hunger - 1);
+                    gameState.energy = Math.max(0, gameState.energy - 0.5);
+                    
+                    if (gameState.hunger < 30 || gameState.energy < 20) {
+                        gameState.happiness = Math.max(0, gameState.happiness - 0.5);
+                    }
+                    
+                    updateUI();
+                }
+            }, 5000);
+            
+            setInterval(() => {
+                if (!gameState.isAnimating && Math.random() > 0.7) {
+                    blinkEyes();
+                }
+            }, 3000);
+        }
+
+        // Initialize speech synthesis voices
+        if ('speechSynthesis' in window) {
+            speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                speechSynthesis.getVoices();
+            };
+        }
+    </script>
+</body>
+</html>
